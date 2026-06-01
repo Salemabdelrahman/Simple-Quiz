@@ -1,0 +1,180 @@
+// PrimeNG Core Styles
+@import 'primeicons/primeicons.css';
+@import 'primeflex/primeflex.css';
+
+// ======== CSS Variables ========
+:root {
+  --primary: #534ab7;
+  --primary-light: #eeedfe;
+  --primary-dark: #3c3489;
+  --success: #3b6d11;
+  --success-bg: #eaf3de;
+  --warning: #854f0b;
+  --warning-bg: #faeeda;
+  --danger: #a32d2d;
+  --danger-bg: #fcebeb;
+  --info: #185fa5;
+  --info-bg: #e6f1fb;
+  --surface: #f8f9fa;
+  --border: #e0e0e0;
+  --text-primary: #2c2c2a;
+  --text-secondary: #6c6c6a;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+// ======== Global Reset ========
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family:
+    'Inter',
+    -apple-system,
+    BlinkMacSystemFont,
+    sans-serif;
+  background: #f5f5f5;
+  color: var(--text-primary);
+  line-height: 1.6;
+}
+
+// ======== Utility Classes ========
+.page-container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+.card {
+  background: #fff;
+  border-radius: var(--radius-lg);
+  border: 0.5px solid var(--border);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.grade-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+
+  &.excellent {
+    background: var(--success-bg);
+    color: var(--success);
+  }
+  &.good {
+    background: var(--info-bg);
+    color: var(--info);
+  }
+  &.average {
+    background: var(--warning-bg);
+    color: var(--warning);
+  }
+  &.needs-improvement {
+    background: var(--danger-bg);
+    color: var(--danger);
+  }
+}
+
+// ======== PrimeNG Overrides ========
+.p-button {
+  border-radius: var(--radius-md) !important;
+  font-weight: 500 !important;
+}
+
+.p-inputtext {
+  border-radius: var(--radius-md) !important;
+}
+
+.p-card {
+  border-radius: var(--radius-lg) !important;
+  box-shadow: var(--shadow-sm) !important;
+}
+
+// ======== Auth Pages ========
+.auth-wrapper {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #f5f3ff 0%, #ede9fe 100%);
+  padding: 1rem;
+}
+
+.auth-card {
+  background: #fff;
+  border-radius: var(--radius-lg);
+  padding: 2.5rem;
+  width: 100%;
+  max-width: 440px;
+  box-shadow: var(--shadow-md);
+  border: 0.5px solid var(--border);
+}
+
+// ======== Quiz Screen ========
+.quiz-option {
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 0.875rem 1rem;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  background: #fff;
+
+  &:hover {
+    border-color: var(--primary);
+    background: var(--primary-light);
+  }
+
+  &.selected {
+    border-color: var(--primary);
+    background: var(--primary-light);
+    color: var(--primary-dark);
+    font-weight: 500;
+  }
+}
+
+.timer-display {
+  font-size: 1.25rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+
+  &.warning {
+    color: var(--warning);
+  }
+  &.danger {
+    color: var(--danger);
+  }
+}
+
+// ======== Result Screen ========
+.result-correct {
+  color: var(--success);
+}
+.result-incorrect {
+  color: var(--danger);
+}
+
+// ======== Animations ========
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in {
+  animation: fadeIn 0.25s ease forwards;
+}

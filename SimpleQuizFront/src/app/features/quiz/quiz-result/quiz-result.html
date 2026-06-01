@@ -1,0 +1,75 @@
+<div class="page-container" style="max-width: 720px">
+  <div *ngIf="loading()" class="loading-center">
+    <p-progressSpinner strokeWidth="3" />
+  </div>
+
+  <ng-container *ngIf="!loading() && result()">
+    <!-- Score Card -->
+    <div class="score-card card fade-in">
+      <div class="score-circle">
+        <span class="score-num">{{ result()!.score }}</span>
+        <span class="score-denom">/{{ result()!.totalQuestions }}</span>
+      </div>
+      <div class="score-info">
+        <span class="grade-badge {{ gradeClass(result()!.grade) }}">
+          {{ result()!.grade }}
+        </span>
+        <p class="percentage">{{ result()!.percentage | number: '1.0-1' }}% correct</p>
+        <p class="time-taken">⏱ Time: {{ formatTime(result()!.timeTakenSeconds) }}</p>
+      </div>
+    </div>
+
+    <!-- Actions -->
+    <div class="actions fade-in">
+      <p-button
+        label="Take Another Quiz"
+        icon="pi pi-refresh"
+        (onClick)="startNew()"
+        [loading]="starting()"
+      />
+      <p-button
+        label="View History"
+        icon="pi pi-list"
+        [outlined]="true"
+        (onClick)="router.navigate(['/quiz/history'])"
+      />
+      <p-button
+        label="Home"
+        icon="pi pi-home"
+        [outlined]="true"
+        (onClick)="router.navigate(['/dashboard'])"
+      />
+    </div>
+
+    <!-- Question Breakdown -->
+    <div class="breakdown card fade-in">
+      <h3>Question Breakdown</h3>
+      <div
+        *ngFor="let q of result()!.questions; let i = index"
+        class="breakdown-item"
+        [class.correct]="q.isCorrect"
+        [class.incorrect]="!q.isCorrect"
+      >
+        <div class="breakdown-header">
+          <span class="q-num">Q{{ i + 1 }}</span>
+          <span class="q-icon">{{ q.isCorrect ? '✅' : '❌' }}</span>
+        </div>
+        <p class="q-text">{{ q.questionText }}</p>
+        <div class="q-answers">
+          <div
+            class="answer your-answer"
+            [class.correct]="q.isCorrect"
+            [class.wrong]="!q.isCorrect"
+          >
+            <span class="answer-label">Your answer:</span>
+            <span>{{ q.selectedOptionText ?? 'Not answered' }}</span>
+          </div>
+          <div class="answer correct-answer" *ngIf="!q.isCorrect">
+            <span class="answer-label">Correct answer:</span>
+            <span>{{ q.correctOptionText }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </ng-container>
+</div>

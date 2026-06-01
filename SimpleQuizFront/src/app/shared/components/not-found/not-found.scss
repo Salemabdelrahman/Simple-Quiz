@@ -1,0 +1,28 @@
+.not-found-wrapper {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface);
+}
+.not-found-card {
+  text-align: center;
+  padding: 3rem 2rem;
+}
+.error-code {
+  font-size: 7rem;
+  font-weight: 800;
+  color: var(--primary);
+  opacity: 0.15;
+  line-height: 1;
+  margin-bottom: 1rem;
+}
+h1 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+}
+p {
+  color: var(--text-secondary);
+  margin-bottom: 2rem;
+}

@@ -1,0 +1,54 @@
+<div class="page-container">
+  <div *ngIf="loading()" class="loading-center">
+    <p-progressSpinner strokeWidth="3" />
+  </div>
+
+  <ng-container *ngIf="!loading() && data()">
+    <!-- Welcome Card -->
+    <div class="welcome-card fade-in">
+      <div class="welcome-text">
+        <h1>Welcome back, {{ data()!.firstName }}! 👋</h1>
+        <p>Ready for your next quiz? Test your knowledge now.</p>
+      </div>
+      <p-button
+        label="Start New Quiz"
+        icon="pi pi-play"
+        (onClick)="startQuiz()"
+        [loading]="starting()"
+        styleClass="start-btn"
+      />
+    </div>
+
+    <!-- Stats Grid -->
+    <div class="stats-grid fade-in">
+      <div class="stat-card">
+        <div class="stat-icon purple">📝</div>
+        <div class="stat-value">{{ data()!.totalQuizzes }}</div>
+        <div class="stat-label">Quizzes Taken</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon blue">📊</div>
+        <div class="stat-value">{{ data()!.averageScore | number: '1.1-1' }}</div>
+        <div class="stat-label">Average Score</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon green">🏆</div>
+        <div class="stat-value">{{ data()!.bestScore }}/10</div>
+        <div class="stat-label">Best Score</div>
+      </div>
+    </div>
+
+    <!-- Last Quiz -->
+    <div class="card last-quiz fade-in" *ngIf="data()!.lastQuizDate">
+      <div class="last-quiz-info">
+        <span class="last-label">Last Quiz</span>
+        <span class="last-date">{{ data()!.lastQuizDate | date: 'MMM d, y — h:mm a' }}</span>
+      </div>
+      <span class="grade-badge" [class]="gradeClass(data()!.lastQuizGrade)">
+        {{ data()!.lastQuizGrade }}
+      </span>
+    </div>
+
+    <div class="error-banner" *ngIf="startError()">{{ startError() }}</div>
+  </ng-container>
+</div>

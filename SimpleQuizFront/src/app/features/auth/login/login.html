@@ -1,0 +1,57 @@
+<div class="auth-wrapper">
+  <div class="auth-card fade-in">
+    <div class="auth-header">
+      <div class="auth-logo">⚡</div>
+      <h1>Welcome Back</h1>
+      <p>Sign in to continue to SimpleQuiz</p>
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+      <div class="field">
+        <label for="email">Email Address</label>
+        <input
+          pInputText
+          id="email"
+          type="email"
+          formControlName="email"
+          placeholder="you@example.com"
+          [class.ng-invalid]="submitted && f['email'].errors"
+        />
+        <small class="error" *ngIf="submitted && f['email'].errors?.['required']">
+          Email is required.
+        </small>
+        <small class="error" *ngIf="submitted && f['email'].errors?.['email']">
+          Enter a valid email address.
+        </small>
+      </div>
+
+      <div class="field">
+        <label for="password">Password</label>
+        <p-password
+          id="password"
+          formControlName="password"
+          placeholder="Your password"
+          [feedback]="false"
+          [toggleMask]="true"
+          styleClass="w-full"
+          inputStyleClass="w-full"
+          [class.ng-invalid]="submitted && f['password'].errors"
+        />
+        <small class="error" *ngIf="submitted && f['password'].errors?.['required']">
+          Password is required.
+        </small>
+      </div>
+
+      <div class="error-banner" *ngIf="errorMessage">
+        {{ errorMessage }}
+      </div>
+
+      <p-button type="submit" label="Sign In" styleClass="w-full mt-2" [loading]="loading" />
+    </form>
+
+    <p class="auth-footer">
+      Don't have an account?
+      <a routerLink="/auth/register">Create one</a>
+    </p>
+  </div>
+</div>

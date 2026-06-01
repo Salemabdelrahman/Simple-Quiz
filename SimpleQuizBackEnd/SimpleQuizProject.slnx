@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="SimpleQuiz.API/SimpleQuiz.API.csproj" Id="dc679d06-7bf0-4ff1-9e01-a45ca23689e4" />
+  <Project Path="SimpleQuiz.Application/SimpleQuiz.Application.csproj" Id="159cadda-c661-405d-b7f3-59a41902b107" />
+  <Project Path="SimpleQuiz.Domain/SimpleQuiz.Domain.csproj" Id="13901c4c-4fc8-478c-8e6c-300828062ca0" />
+  <Project Path="SimpleQuiz.Infrastructure/SimpleQuiz.Infrastructure.csproj" Id="512455bc-1eaf-41f1-971a-7a4c65a025c8" />
+</Solution>

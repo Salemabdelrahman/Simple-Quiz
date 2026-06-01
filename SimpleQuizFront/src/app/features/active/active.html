@@ -1,0 +1,74 @@
+<div class="page-container quiz-page">
+  <!-- Timer + Progress Header -->
+  <div class="quiz-header card">
+    <div class="progress-info">
+      <span class="progress-text"
+        >Question {{ currentIndex() + 1 }} of {{ session()?.questions?.length }}</span
+      >
+      <div class="progress-bar">
+        <div class="progress-fill" [style.width.%]="progressPercent()"></div>
+      </div>
+    </div>
+    <div class="timer-box" [class]="timerClass()">
+      <span class="timer-icon">⏱</span>
+      <span class="timer-display">{{ formattedTime() }}</span>
+    </div>
+  </div>
+
+  <!-- Question Card -->
+  <div class="card question-card fade-in" *ngIf="currentQuestion()">
+    <div class="question-number">Q{{ currentIndex() + 1 }}</div>
+    <h2 class="question-text">{{ currentQuestion()!.text }}</h2>
+
+    <div class="options-list">
+      <div
+        *ngFor="let opt of currentQuestion()!.options; let i = index"
+        class="quiz-option"
+        [class.selected]="isSelected(opt.id)"
+        (click)="selectOption(opt.id)"
+      >
+        <div class="option-letter">{{ letters[i] }}</div>
+        <span class="option-text">{{ opt.text }}</span>
+        <div class="option-check" *ngIf="isSelected(opt.id)">✓</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <div class="quiz-nav">
+    <p-button
+      label="Previous"
+      icon="pi pi-chevron-left"
+      [outlined]="true"
+      (onClick)="prev()"
+      [disabled]="currentIndex() === 0"
+    />
+
+    <div class="dot-nav">
+      <div
+        *ngFor="let q of session()?.questions; let i = index"
+        class="dot"
+        [class.answered]="isAnswered(q.id)"
+        [class.current]="i === currentIndex()"
+        (click)="goTo(i)"
+      ></div>
+    </div>
+
+    <p-button
+      *ngIf="currentIndex() < (session()?.questions?.length ?? 1) - 1"
+      label="Next"
+      icon="pi pi-chevron-right"
+      iconPos="right"
+      (onClick)="next()"
+    />
+
+    <p-button
+      *ngIf="currentIndex() === (session()?.questions?.length ?? 1) - 1"
+      label="Submit Quiz"
+      icon="pi pi-check"
+      severity="success"
+      [loading]="submitting()"
+      (onClick)="submitQuiz()"
+    />
+  </div>
+</div>
